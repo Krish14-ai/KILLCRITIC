@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+onnxruntime
+scikit-learn
+xgboost
+joblib
+python-multipart
+onnxmltools
+

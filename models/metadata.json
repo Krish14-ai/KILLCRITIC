@@ -1,0 +1,6 @@
+{
+  "model_version": "v1.0",
+  "algorithm": "XGBoost",
+  "feature_type": "TF-IDF",
+  "threshold": 0.67
+}

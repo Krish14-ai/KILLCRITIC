@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+ml/vectorizer.joblib
+ml/xgb_model.joblib
+backend/__pycache__/
+.env
+data.db
