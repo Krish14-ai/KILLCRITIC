@@ -1,4 +1,5 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 import time
 from .predictor import Predictor
 from .storage import add_record, get_history
@@ -10,6 +11,14 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="KILLCRITIC API")
 predictor = Predictor()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.on_event("startup")
 def on_startup():
     ok = predictor.load_onnx()
@@ -19,9 +28,6 @@ def on_startup():
             "ONNX model not loaded at startup; "
             "service will use fallback joblib model if present"
         )
-
-app = FastAPI(title="KILLCRITIC API")
-predictor = Predictor()
 
 
 @app.get('/health')
@@ -66,7 +72,7 @@ def history(limit: int = 100):
 
 
 @app.get('/metrics')
-def metrics():
+def get_metrics():
     h = get_history(1000)
     total = len(h)
     attacks = sum(1 for r in h if r.get('prediction') == 'attack')
