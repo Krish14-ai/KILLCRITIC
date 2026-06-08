@@ -3,7 +3,8 @@ import json
 from threading import Lock
 
 _lock = Lock()
-_hist_path = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')), 'ml', 'history.json')
+# Store history inside backend/ so it works on Railway (../../ml/ won't exist there)
+_hist_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', 'data', 'history.json')
 
 
 def add_record(record: dict):

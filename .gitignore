@@ -5,3 +5,8 @@ ml/xgb_model.joblib
 backend/__pycache__/
 .env
 data.db
+
+# Keep backend/models tracked for Railway deployment
+!backend/models/*.joblib
+!backend/models/*.onnx
+!backend/models/*.json

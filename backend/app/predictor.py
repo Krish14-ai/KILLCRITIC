@@ -9,11 +9,13 @@ import onnxruntime as ort
 
 class Predictor:
     def __init__(self, model_path=None, vec_path=None):
-        base = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-        self.ml_dir = os.path.join(base, 'ml')
-        self.models_dir = os.path.join(base, 'models')
-        self.model_path = model_path or os.path.join(self.ml_dir, 'xgb_model.joblib')
-        self.vec_path = vec_path or os.path.join(self.ml_dir, 'vectorizer.joblib')
+        # backend/app/ → backend/ → backend/models/
+        backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        self.models_dir = os.path.join(backend_dir, 'models')
+        # ml_dir kept for backward-compat local runs; falls back to models_dir
+        self.ml_dir = self.models_dir
+        self.model_path = model_path or os.path.join(self.models_dir, 'xgb_model.joblib')
+        self.vec_path = vec_path or os.path.join(self.models_dir, 'vectorizer_v1.joblib')
         self.model = None
         self.vec = None
         self.ort_session: Optional[ort.InferenceSession] = None
