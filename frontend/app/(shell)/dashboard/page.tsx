@@ -82,7 +82,7 @@ export default function DashboardPage() {
 
       {error && (
         <div style={{ background: 'var(--attack-dim)', border: '1px solid #ef444430', borderRadius: '10px', padding: '14px 18px', marginBottom: '24px', fontSize: '13px', color: 'var(--attack)' }}>
-          ⚠ {error} — Is the backend running at <code>127.0.0.1:8000</code>?
+          ⚠ {error} — Is the backend running at <code>killcritic-production.up.railway.app</code>?
         </div>
       )}
 

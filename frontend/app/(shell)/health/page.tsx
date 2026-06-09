@@ -66,7 +66,7 @@ export default function HealthPage() {
               <span style={{ fontSize: '20px', fontWeight: 700, color: labelColor }}>{label}</span>
             </div>
             <div style={{ fontSize: '13px', color: 'var(--muted)' }}>
-              http://127.0.0.1:8000
+              {process.env.NEXT_PUBLIC_API_URL ?? 'https://killcritic-production.up.railway.app'}
               {lastChecked && <span style={{ marginLeft: '12px' }}>· Last checked {lastChecked.toLocaleTimeString()}</span>}
             </div>
           </div>

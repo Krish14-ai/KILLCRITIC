@@ -9,12 +9,22 @@ import onnxruntime as ort
 
 class Predictor:
     def __init__(self, model_path=None, vec_path=None):
-        # backend/app/ → backend/ → backend/models/
+        # Resolve models directory: prefer backend/models/, fall back to repo-root models/
+        # This works whether Railway root dir is set to 'backend' or repo root.
         backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-        self.models_dir = os.path.join(backend_dir, 'models')
-        # ml_dir kept for backward-compat local runs; falls back to models_dir
+        candidate_models = os.path.join(backend_dir, 'models')
+        repo_root_models = os.path.abspath(os.path.join(backend_dir, '..', 'models'))
+        if os.path.isdir(candidate_models):
+            self.models_dir = candidate_models
+        elif os.path.isdir(repo_root_models):
+            self.models_dir = repo_root_models
+        else:
+            self.models_dir = candidate_models  # will gracefully degrade to stub
         self.ml_dir = self.models_dir
-        self.model_path = model_path or os.path.join(self.models_dir, 'xgb_model.joblib')
+        # Support both .joblib and .pkl for the XGBoost model
+        joblib_path = os.path.join(self.models_dir, 'xgb_model.joblib')
+        pkl_path = os.path.join(self.models_dir, 'xgb_model.pkl')
+        self.model_path = model_path or (joblib_path if os.path.exists(joblib_path) else pkl_path)
         self.vec_path = vec_path or os.path.join(self.models_dir, 'vectorizer_v1.joblib')
         self.model = None
         self.vec = None

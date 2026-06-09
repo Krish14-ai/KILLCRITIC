@@ -10,3 +10,5 @@ data.db
 !backend/models/*.joblib
 !backend/models/*.onnx
 !backend/models/*.json
+!backend/models/*.pkl
+!backend/models/*.md
